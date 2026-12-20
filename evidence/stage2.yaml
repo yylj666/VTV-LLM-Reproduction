@@ -1,0 +1,71 @@
+base_model_path: $PROJECT/models/Qwen2.5-7B
+bias: none
+cuda: 0
+cutoff_len: 512
+data_dir: $PROJECT/videos
+encoder_output_size: 768
+encoder_path: $PROJECT/models/vbts_encoder/vbts_encoder.pt
+exps_path: $PROJECT/outputs
+freeze_encoder: true
+freeze_projection: false
+gpu_config: null
+initial_bundle: null
+keep_checkpoints: 1
+llm_gradient_accumulation_steps: 16
+llm_lr: 0.0002
+llm_path: null
+lora_alpha: 256
+lora_dropout: 0.05
+lora_trained: false
+max_new_tokens:
+  default: 200
+  eval_object_sensation_correlation: 220
+  eval_surface_feature_distinction: 200
+  eval_surface_optimality_identification: 220
+  eval_tactile_feature_assessment: 120
+  eval_tactile_scenario_analysis: 220
+  test_object_sensation_correlation: 220
+  test_surface_feature_distinction: 200
+  test_surface_optimality_identification: 220
+  test_tactile_feature_assessment: 120
+  train_object_sensation_correlation: 220
+  train_surface_feature_distinction: 200
+  train_surface_optimality_identification: 220
+  train_tactile_feature_assessment: 120
+max_train_steps: 10000
+max_wall_seconds: 57600
+model_revision: d149729398750b98c0af14eb82c78cfe92750796
+model_type: qwen2.5-7b
+modules_to_save:
+- embed_tokens
+offload_dir: ./
+optimizer: adamw8bit
+per_device_train_batch_size: 1
+per_device_val_batch_size: 1
+projection_lr: 0.0002
+projection_path: null
+quantized: true
+r: 128
+redirect_stdout_to_log: false
+result_file: $PROJECT/results/stage2-full.json
+resume_bundle: null
+save_freq: 1600
+seed: 0
+stage: stage2
+target_modules:
+- q_proj
+- k_proj
+test: false
+test_files:
+- $PROJECT/prepared_data/test.json
+tokenizer_path: null
+train: true
+train_files:
+- $PROJECT/prepared_data/stage2_train.json
+use_lora: false
+val: false
+val_files:
+- $PROJECT/prepared_data/val.json
+verify_probe: true
+videomae_model_name: $PROJECT/configs/videomae
+warmup_steps: 0.03

@@ -1,0 +1,7 @@
+{
+  "stage": "stage3",
+  "optimizer_state_verified": true,
+  "recovery_probe_verified": true,
+  "microsteps": 320,
+  "bundle_manifest_sha256": "52581c4b0ddb19f841b037aa6075714df81bb8982c0d45a229cef4f5dcb4932a"
+}

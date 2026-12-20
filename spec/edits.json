@@ -1,0 +1,161 @@
+{
+  "train_llm.py": {
+    "before": "2892409be862fbb15f5c2a6e2570aa7a54d3dad9728d032f29c43806e2b24966",
+    "after": "f2071f234203d381432755d306204322aa0f50e9393b409f0a2be0a593aa3dc6",
+    "changes": [
+      [
+        1,
+        1,
+        [
+          "import math\n",
+          "import server_support as server\n"
+        ]
+      ],
+      [
+        154,
+        215,
+        [
+          "    return server.load_llm_and_tokenizer(configs, new_tokens)\n"
+        ]
+      ],
+      [
+        218,
+        234,
+        [
+          "    return server.maybe_save_checkpoint(model, tokenizer, configs, exp_name, suffix)\n"
+        ]
+      ],
+      [
+        267,
+        292,
+        [
+          "        model.llm = server.configure_lora(llm, configs)\n"
+        ]
+      ],
+      [
+        312,
+        314,
+        [
+          "            optimizer_llm = server.make_optimizer(llm_params, configs[\"llm_lr\"])\n",
+          "            num_steps = max(1, math.ceil(min(len(train_loader), configs[\"max_train_steps\"]) / configs[\"llm_gradient_accumulation_steps\"]))\n"
+        ]
+      ],
+      [
+        316,
+        359,
+        [
+          "    server.load_encoder(model, configs)\n",
+          "    encoder_weights_loaded_from_path = True\n"
+        ]
+      ],
+      [
+        379,
+        380,
+        [
+          "        optimizer_project = server.make_optimizer(model.project.parameters(), configs[\"projection_lr\"])\n"
+        ]
+      ],
+      [
+        383,
+        383,
+        [
+          "        model.encoder.eval()\n"
+        ]
+      ],
+      [
+        411,
+        411,
+        [
+          "        resume_microsteps = server.bind_training(\n",
+          "            model, tokenizer, configs, exp_name,\n",
+          "            optimizer_llm, optimizer_project, scheduler_llm,\n",
+          "        )\n"
+        ]
+      ],
+      [
+        413,
+        413,
+        [
+          "            if train_sample_step < resume_microsteps:\n",
+          "                continue\n",
+          "            if train_sample_step >= configs[\"max_train_steps\"]:\n",
+          "                break\n"
+        ]
+      ],
+      [
+        421,
+        421,
+        [
+          "            server.check_loss(outputs.loss)\n"
+        ]
+      ],
+      [
+        424,
+        425,
+        [
+          "            group_start = (train_sample_step // grad_accum_steps) * grad_accum_steps\n",
+          "            group_size = min(grad_accum_steps, min(len(train_loader), configs[\"max_train_steps\"]) - group_start)\n",
+          "            loss = outputs.loss / group_size\n"
+        ]
+      ],
+      [
+        430,
+        430,
+        [
+          "                server.check_gradients(model)\n"
+        ]
+      ],
+      [
+        441,
+        441,
+        [
+          "                if server.record_update(train_sample_step + 1):\n",
+          "                    break\n"
+        ]
+      ],
+      [
+        449,
+        453,
+        [
+          "        print(\"Saving tokenizer and models...\")\n",
+          "        maybe_save_checkpoint(model, tokenizer, configs, exp_name, suffix=None)\n",
+          "        print(\"LLM training done!\")\n"
+        ]
+      ],
+      [
+        455,
+        493,
+        [
+          "        return server.evaluate(model, tokenizer, configs, loader, split_name, output_name, exp_name)\n"
+        ]
+      ]
+    ]
+  },
+  "utils/model.py": {
+    "before": "3346aaf561ac8aa54b77ad233a83ab747b76d3b2a1f19a44bc5b9fcbae94bf0f",
+    "after": "5c3c807f9d4a6fa6d765f0ef494464e6be369cab306c3f6b293d3b5c65b8aa28",
+    "changes": [
+      [
+        134,
+        135,
+        [
+          "        return torch.cat(question_embeds, dim=1).to(dtype=torch.bfloat16)\n"
+        ]
+      ],
+      [
+        166,
+        167,
+        [
+          "        answer_embeds = self.llm.get_input_embeddings()(answer_tokens).to(dtype=torch.bfloat16)\n"
+        ]
+      ],
+      [
+        174,
+        175,
+        [
+          "            padding_embeds = self.llm.get_input_embeddings()(padding_token_ids).to(dtype=torch.bfloat16)\n"
+        ]
+      ]
+    ]
+  }
+}

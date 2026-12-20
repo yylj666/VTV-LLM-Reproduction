@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="348" viewBox="0 0 900 348" role="img" aria-labelledby="title"><title id="title">Validation and test attribute accuracy, with input controls</title><rect width="900" height="348" fill="#f5f8fb"/><g font-family="Arial,sans-serif" fill="#132e41">
+<text x="26" y="35" font-size="23" font-weight="bold" fill="#132e41" text-anchor="start">How much does the video matter?</text>
+<text x="26" y="61" font-size="15" font-weight="normal" fill="#496276" text-anchor="start">TFA  /  Mean accuracy over four discrete attributes</text>
+<text x="629" y="36" font-size="16" font-weight="bold" fill="#007773" text-anchor="start">●  Stage 2</text>
+<text x="756" y="36" font-size="16" font-weight="bold" fill="#4654ad" text-anchor="start">●  Stage 3</text>
+<path d="M220.0 85V293" stroke="#d4dfe7"/>
+<text x="220.0" y="314" font-size="13" font-weight="normal" fill="#496276" text-anchor="middle">0%</text>
+<path d="M366.0 85V293" stroke="#d4dfe7"/>
+<text x="366.0" y="314" font-size="13" font-weight="normal" fill="#496276" text-anchor="middle">20%</text>
+<path d="M512.0 85V293" stroke="#d4dfe7"/>
+<text x="512.0" y="314" font-size="13" font-weight="normal" fill="#496276" text-anchor="middle">40%</text>
+<path d="M658.0 85V293" stroke="#d4dfe7"/>
+<text x="658.0" y="314" font-size="13" font-weight="normal" fill="#496276" text-anchor="middle">60%</text>
+<path d="M804.0 85V293" stroke="#d4dfe7"/>
+<text x="804.0" y="314" font-size="13" font-weight="normal" fill="#496276" text-anchor="middle">80%</text>
+<text x="26" y="112" font-size="15" font-weight="bold" fill="#132e41" text-anchor="start">Validation · intact</text>
+<rect x="220" y="88" width="430.7" height="15" fill="#007773"/>
+<text x="658.7" y="101" font-size="14" font-weight="bold" fill="#007773" text-anchor="start">59.0%</text>
+<rect x="220" y="107" width="295.65" height="15" fill="#4654ad"/>
+<text x="523.65" y="120" font-size="14" font-weight="bold" fill="#4654ad" text-anchor="start">40.5%</text>
+<text x="26" y="164" font-size="15" font-weight="normal" fill="#132e41" text-anchor="start">Validation · zeros</text>
+<rect x="220" y="140" width="401.5" height="15" fill="#007773"/>
+<text x="629.5" y="153" font-size="14" font-weight="bold" fill="#007773" text-anchor="start">55.0%</text>
+<rect x="220" y="159" width="397.84999999999997" height="15" fill="#4654ad"/>
+<text x="625.8499999999999" y="172" font-size="14" font-weight="bold" fill="#4654ad" text-anchor="start">54.5%</text>
+<text x="26" y="216" font-size="15" font-weight="normal" fill="#132e41" text-anchor="start">Validation · mismatch</text>
+<rect x="220" y="192" width="292.0" height="15" fill="#007773"/>
+<text x="520.0" y="205" font-size="14" font-weight="bold" fill="#007773" text-anchor="start">40.0%</text>
+<rect x="220" y="211" width="189.79999999999998" height="15" fill="#4654ad"/>
+<text x="417.79999999999995" y="224" font-size="14" font-weight="bold" fill="#4654ad" text-anchor="start">26.0%</text>
+<text x="26" y="268" font-size="15" font-weight="bold" fill="#132e41" text-anchor="start">Test · intact</text>
+<rect x="220" y="244" width="402.96000000000004" height="15" fill="#007773"/>
+<text x="630.96" y="257" font-size="14" font-weight="bold" fill="#007773" text-anchor="start">55.2%</text>
+<rect x="220" y="263" width="475.96000000000004" height="15" fill="#4654ad"/>
+<text x="703.96" y="276" font-size="14" font-weight="bold" fill="#4654ad" text-anchor="start">65.2%</text>
+<text x="26" y="336" font-size="13" font-weight="normal" fill="#496276" text-anchor="start">Validation: 50 questions on 5 objects per condition. Test: 125 questions on 5 other objects.</text>
+</g></svg>

@@ -1,0 +1,7 @@
+{
+  "selected_utc": "2026-11-11T06:50:29.129837+00:00",
+  "stage": "stage2",
+  "criterion": "Validation TFA mean attribute accuracy; no test score used for selection",
+  "validation_stage2": 0.59,
+  "validation_stage3": 0.405
+}

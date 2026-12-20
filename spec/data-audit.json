@@ -1,0 +1,46 @@
+{
+  "stage2_train.json": {
+    "records": 10000,
+    "tasks": {
+      "train_tactile_feature_assessment": 2500,
+      "train_object_sensation_correlation": 2500,
+      "train_surface_optimality_identification": 2500,
+      "train_surface_feature_distinction": 2500
+    },
+    "max_sequence_length": 259,
+    "source_sha256": "9f9fb62dc23c6a33810786299e67cca1e029a29e376ce6d8d859e12d5a206d20"
+  },
+  "stage3_train.json": {
+    "records": 10000,
+    "tasks": {
+      "train_surface_optimality_identification": 2500,
+      "train_object_sensation_correlation": 2500,
+      "train_tactile_feature_assessment": 2500,
+      "train_surface_feature_distinction": 2500
+    },
+    "max_sequence_length": 259,
+    "source_sha256": "7e2fd4681dc37a408551e1cd9807d8559697895fe856532d02e6a6869fb1acd0"
+  },
+  "val.json": {
+    "records": 200,
+    "tasks": {
+      "val_surface_feature_distinction": 50,
+      "val_object_sensation_correlation": 50,
+      "val_tactile_feature_assessment": 50,
+      "val_surface_optimality_identification": 50
+    },
+    "max_sequence_length": 254,
+    "source_sha256": "314879ac89a2d90f0fb4131210ed8c8370815feee60a146183f84c451efa7e7a"
+  },
+  "test.json": {
+    "records": 500,
+    "tasks": {
+      "test_surface_optimality_identification": 125,
+      "test_tactile_feature_assessment": 125,
+      "test_surface_feature_distinction": 125,
+      "test_object_sensation_correlation": 125
+    },
+    "max_sequence_length": 246,
+    "source_sha256": "0a2fd48f3d7f9bbad6d695edd5786c9c3b42e50f6a3faf35ecfea4f777edfa2f"
+  }
+}
