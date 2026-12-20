@@ -8,7 +8,7 @@ Can a model describe an unfamiliar surface from touch, or is it relying on commo
 
 ![TFA accuracy across stages and video controls](evidence/controls.svg)
 
-**Key finding.** On the test split, Stage 3 matches 326 of 500 attribute labels but gets all four right on only 14 of 125 questions. On validation, Stage 3 actually scores higher with zeroed pixels than intact video. The ranking changes across small object sets. These results motivate a closer look at answer priors and object coverage.
+**Key finding.** On the test split, Stage 3 matches 326 of 500 attribute labels but gets all four right on only 14 of 125 questions. On validation, Stage 3 actually scores higher with zeroed pixels than intact video. With zeroed pixels, each stage emits a single repeated sentence across all 50 questions. The ranking changes across small object sets. These results motivate a closer look at answer priors and object coverage.
 
 ## Verify the results in seconds
 

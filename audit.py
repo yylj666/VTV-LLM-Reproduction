@@ -1,5 +1,5 @@
 """CPU-only audit of every saved generation. No training dependencies."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 import json
 import sys
@@ -69,6 +69,15 @@ def audit():
         check(all(x == y for x, y in zip(counts, expected, strict=True)), (key, counts))
         print(f"{key[0]}  {key[1]:12s}  {mean(hits)/4:8.1%}   {counts[1]/n:8.1%}",
               "".join(f"{x/n:8.1%}" for x in counts[2:]))
+    print("\nInput controls: distinct answer strings among 50 validation questions")
+    for stage in ("stage2", "stage3"):
+        normal = groups[stage, "validation"][TFA]
+        names = [r["videos"][0].rsplit("_", 1)[0] for r in normal]
+        planned = Counter(next(other for other in names if other != target) for target in names)
+        print(stage, "first-other replacement objects reconstructed from row order:", dict(planned))
+        for condition in ("validation", "blank_video", "wrong_video"):
+            answers = Counter(r["generation"] for r in groups[stage, condition][TFA])
+            print(f"  {condition:12s} unique={len(answers):2d}, most common={max(answers.values())}/50")
     print("\nTest TFA by object (same 125 questions per stage)")
     for obj in sorted(objects["test"]):
         values = []
